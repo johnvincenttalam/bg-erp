@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html, body, #app {
+  height: 100%;
+}
+
+body {
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Accessibility: visible focus ring */
+*:focus-visible {
+  outline: 2px solid theme('colors.brand.500');
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Utility components */
+@layer components {
+  .card {
+    @apply bg-white border border-ink-100 rounded-xl2 shadow-card;
+  }
+  .card-pad {
+    @apply p-5 md:p-6;
+  }
+  .btn {
+    @apply inline-flex items-center gap-2 px-3.5 py-2 rounded-lg text-sm font-medium
+           transition-colors duration-150 select-none disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply btn bg-brand-700 text-white hover:bg-brand-800 active:bg-brand-900;
+  }
+  .btn-secondary {
+    @apply btn bg-white text-ink-800 border border-ink-200 hover:bg-ink-50;
+  }
+  .btn-ghost {
+    @apply btn text-ink-700 hover:bg-ink-100;
+  }
+  .btn-danger {
+    @apply btn bg-red-600 text-white hover:bg-red-700;
+  }
+  .input {
+    @apply w-full rounded-lg border border-ink-200 bg-white px-3 py-2 text-sm
+           placeholder:text-ink-400 focus:border-brand-500 focus:ring-2 focus:ring-brand-100
+           focus:outline-none transition;
+  }
+  .label {
+    @apply block text-xs font-medium text-ink-700 mb-1.5 uppercase tracking-wide;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium rounded-full whitespace-nowrap;
+  }
+  .table-base {
+    @apply w-full text-sm text-left;
+  }
+  .table-base th {
+    @apply bg-ink-50 text-ink-600 font-semibold text-xs uppercase tracking-wide
+           px-4 py-3 border-b border-ink-100;
+  }
+  .table-base td {
+    @apply px-4 py-3 border-b border-ink-100 align-middle;
+  }
+  .table-base tbody tr:hover {
+    @apply bg-ink-50/60;
+  }
+  .kbd {
+    @apply inline-flex items-center gap-0.5 rounded-md border border-ink-200 bg-ink-50
+           px-1.5 py-0.5 text-[10px] font-mono text-ink-600;
+  }
+  .section-title {
+    @apply font-serif text-lg font-semibold text-ink-900;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d3d7e0; border-radius: 10px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: #adb4c2; background-clip: padding-box; border: 2px solid transparent; }
+
+/* Skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #eef0f5 0px, #f7f8fb 120px, #eef0f5 240px);
+  background-size: 800px 100%;
+  animation: shimmer 1.3s infinite linear;
+  border-radius: 8px;
+}
+
+/* Page transitions */
+.fade-enter-active, .fade-leave-active { transition: opacity .18s ease, transform .18s ease; }
+.fade-enter-from { opacity: 0; transform: translateY(4px); }
+.fade-leave-to { opacity: 0; transform: translateY(-2px); }
